@@ -8,7 +8,7 @@ Model version is used to:
 - tell LHQ Visual Studio extension to use T4 templates to generated code from `*.lhq` file
 
 >**NOTE:**\
-> Due to usage of T4 templates, usage of LHQ extension and `*.lhq` file with model version `1` was limited to Visual Studio IDE only.
+> Due to usage of T4 templates, an LHQ extension with `*.lhq` file and model version `1` was limited to Visual Studio IDE only.
 
 ### Model version 2
 
