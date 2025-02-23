@@ -22,7 +22,7 @@ From version `2025.1` of [LHQ Editor VS2022](https://marketplace.visualstudio.co
 
 ### Modern generator
 
-Modern generator uses `handlebars` templates which are then run via native [handlebarsjs](https://handlebarsjs.com/) engine.
+Modern generator uses `handlebars` templates which are then run via [handlebarsjs](https://handlebarsjs.com/) engine.
 
 >**NOTE:** For now only windows apps are provided (with help of `ChakraCore engine win-x64` which runs handlebarsjs engine)
 
@@ -31,17 +31,20 @@ This approach was chosen to allow code generation to be run on any platform (Win
 **Modern generator** now runs from these apps:
 
 - [LHQ Editor VS2022 extension](https://marketplace.visualstudio.com/items?itemName=scalehqsolutions.lhqeditorvs2022)
+  - from version `2025.1` and later
   - code is generated automatically after model save in `*.lhq` file editor
 - Standalone Desktop application `LHQ Editor App`
+  - download `Lhq.App.Setup.msi` from [releases](https://github.com/psulek/lhqeditor/releases)
   - can be installed and run without Visual Studio installed
   - code is generated automatically after model save (configurable)
   - or manually via `Generate Code` button
 - Command line utility `LHQ.Gen.Cmd.exe`
+  - can be found in folder where `Lhq.App.Setup.msi` is installed
   - code is generated on input `*.lhq` file from command line without any UI interface
 
 ### Compatibility
 
-New version of [LHQ Editor VS2022](https://marketplace.visualstudio.com/items?itemName=scalehqsolutions.lhqeditorvs2022) (`2025.1` and later) still supports `*.lhq` files with model version `1` , using old T4 templates to generate code.
+New version of [LHQ Editor VS2022](https://marketplace.visualstudio.com/items?itemName=scalehqsolutions.lhqeditorvs2022) (`2025.1` and later) still supports `*.lhq` files with model version `1` with help of T4 templates to generate code.
 
 For model version `2` , **modern generator** :
 
@@ -52,4 +55,10 @@ For model version `2` , **modern generator** :
 
 When model version is upgraded to `2`, any associated T4 template file `*.lhq.tt` are no longer used and can be safely deleted.
 
-For example if your model file is named `Strings.lhq` file `Strings.lhq.tt` is not used anymore and can be safely deleted if model file version is upgraded to `2`.
+For example:
+
+- existing model file `Strings.lhq` with model version `1`
+- upgrade file `Strings.lhq` to model version `2`
+  - manually in file (property `model.version`)
+  - or via UI `Project Setting` dialog
+- locate file `Strings.lhq.tt` next to `Strings.lhq` and delete it from disk
