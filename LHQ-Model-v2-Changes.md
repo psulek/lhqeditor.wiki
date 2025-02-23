@@ -20,6 +20,18 @@ From version `2025.1` of [LHQ Editor VS2022](https://marketplace.visualstudio.co
   - using other app (`LHQ Editor App`, `LHQ.Gen.Cmd.exe` or other) will automatically use new **modern generator**
 - `*.lhq` files with version `2` will always use new **modern generator** to generate code
 
+### New features in model v2
+
+Each template has 2 new options:
+
+- Encoding with BOM
+  - Flag whenever **UTF8** encoding contains BOM (Byte Order Mark) or not
+- Line endings (LF or CRLF)
+  - Line endings used when generated files are saved on disk
+
+These new options can be set in `Generate Code Settings` (bottom right in status bar).
+> **NOTE:** Only model version `2` supports these new options.
+
 ### Modern generator
 
 Modern generator uses `handlebars` templates which are then run via [handlebarsjs](https://handlebarsjs.com/) engine.
