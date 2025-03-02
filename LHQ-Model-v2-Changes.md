@@ -74,3 +74,8 @@ For example:
   - manually in file (property `model.version`)
   - or via UI `Project Setting` dialog
 - locate file `Strings.lhq.tt` next to `Strings.lhq` and delete it from disk
+
+### Issues after v2 model upgrade
+
+In case you experience any issues generating code form `*.lhq` files, please report them to [issues](https://github.com/psulek/lhqeditor/issues)
+and revert back to older v1 model version - [v2023.1](https://github.com/psulek/lhqeditor/releases/tag/v2023.1)
