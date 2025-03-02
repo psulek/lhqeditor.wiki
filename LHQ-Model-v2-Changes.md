@@ -77,5 +77,7 @@ For example:
 
 ### Issues after v2 model upgrade
 
-In case you experience any issues generating code form `*.lhq` files, please report them to [issues](https://github.com/psulek/lhqeditor/issues)
-and revert back to older v1 model version - [v2023.1](https://github.com/psulek/lhqeditor/releases/tag/v2023.1)
+In case you experience any issues generating code form `*.lhq` files after upgrading to v2 model:
+- please report problems to [issues](https://github.com/psulek/lhqeditor/issues)
+- and revert back to older v1 model version - [v2023.1](https://github.com/psulek/lhqeditor/releases/tag/v2023.1)
+- you need to manually edit *.lhq file and change `model.version` to value `1`.
