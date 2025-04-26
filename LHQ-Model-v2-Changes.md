@@ -1,83 +1,101 @@
-### Model version 1
+### Model Version 1
 
-LHQ Editor when launched has model version number `1`.
+When launched, the LHQ Editor uses model version `1`.
 
-Model version is used to:
+The model version serves the following purposes:
 
-- define structure of `*.lhq` JSON-like file
-- tell LHQ Visual Studio extension to use T4 templates to generated code from `*.lhq` file
+- It defines the structure of `*.lhq` JSON-like files.
+- It instructs the LHQ Visual Studio extension to use T4 templates for generating code from `*.lhq` files.
 
->**NOTE:**\
-> Due to usage of T4 templates, an LHQ extension with `*.lhq` file and model version `1` was limited to Visual Studio IDE only.
+> [!NOTE]
+> Due to the reliance on T4 templates, the LHQ extension with `*.lhq` files and model version `1` is limited to the Visual Studio IDE.
 
-### Model version 2
+---
 
-From version `2025.1` of [LHQ Editor VS2022](https://marketplace.visualstudio.com/items?itemName=scalehqsolutions.lhqeditorvs2022) a new model version `2` was introduced to allow code generation from `*.lhq` files without Visual Studio IDE.
+### Model Version 2
 
-- generating code from Visual Studio IDE is still supported
-- `*.lhq` files with version `1` will use old **T4 templates** to generate code
-  - T4 templates are used only when used within Visual Studio IDE
-  - using other app (`LHQ Editor App`, `LHQ.Gen.Cmd.exe` or other) will automatically use new **modern generator**
-- `*.lhq` files with version `2` will always use new **modern generator** to generate code
+Starting from version `2025.1` of the [LHQ Editor VS2022](https://marketplace.visualstudio.com/items?itemName=scalehqsolutions.lhqeditorvs2022), a new model version `2` has been introduced. This allows code generation from `*.lhq` files without requiring the Visual Studio IDE.
 
-### New features in model v2
+Key improvements include:
 
-Each template has 2 new options:
+- Code generation within Visual Studio IDE is still supported.
+- `*.lhq` files with model version `1` will continue to use the legacy **T4 templates**:
+  - T4 templates are only applicable within the Visual Studio IDE.
+  - When using other applications (e.g., `LHQ Editor App`, `LHQ.Gen.Cmd.exe`, or similar), the new **modern generator** will be automatically employed.
+- `*.lhq` files with model version `2` will always utilize the new **modern generator** for code generation.
 
-- Encoding with BOM
-  - Flag whenever **UTF8** encoding contains BOM (Byte Order Mark) or not
-- Line endings (LF or CRLF)
-  - Line endings used when generated files are saved on disk
+---
 
-These new options can be set in `Generate Code Settings` (bottom right in status bar).
-> **NOTE:** Only model version `2` supports these new options.
+### New Features in Model Version 2
 
-### Modern generator
+Model version `2` introduces two new options for templates:
 
-Modern generator uses `handlebars` templates which are then run via [handlebarsjs](https://handlebarsjs.com/) engine.
+1. **Encoding with BOM**  
+   - A flag indicating whether the **UTF-8** encoding includes a BOM (Byte Order Mark).
+2. **Line Endings (LF or CRLF)**  
+   - Specifies the line endings used when saving generated files to disk.
 
->**NOTE:** For now only windows apps are provided (with help of `ChakraCore engine win-x64` which runs handlebarsjs engine)
+These options can be configured in the `Generate Code Settings` section, located in the bottom-right status bar of the editor.  
+> [!IMPORTANT]
+> These new options are only supported in model version `2` and later.
 
-This approach was chosen to allow code generation to be run on any platform (Windows, Linux, MacOS) in near future and in various  context (brower, nodejs, etc). This can be usufull for CI/CD pipelines, cloud services, vscode extensions, etc.
+---
 
-**Modern generator** now runs from these apps:
+### Modern Generator
 
-- [LHQ Editor VS2022 extension](https://marketplace.visualstudio.com/items?itemName=scalehqsolutions.lhqeditorvs2022)
-  - from version `2025.1` and later
-  - code is generated automatically after model save in `*.lhq` file editor
-- Standalone Desktop application `LHQ Editor App`
-  - download `Lhq.App.Setup.msi` from [releases](https://github.com/psulek/lhqeditor/releases)
-  - can be installed and run without Visual Studio installed
-  - code is generated automatically after model save (configurable)
-  - or manually via `Generate Code` button
-- Command line utility `LHQ.Gen.Cmd.exe`
-  - can be found in folder where `Lhq.App.Setup.msi` is installed
-  - code is generated on input `*.lhq` file from command line without any UI interface
+The **modern generator** leverages `handlebars` templates, which are powered by the [Handlebars.js](https://handlebarsjs.com/) engine.
+
+This approach was chosen to enable code generation on multiple platforms (Windows, Linux, macOS) in the future. Additionally, it aims to support various contexts such as browsers, Node.js, CI/CD pipelines, cloud services, and VS Code extensions. These enhancements are planned for upcoming releases.
+
+> [!NOTE]
+> Currently, only Windows applications are supported. These rely on the `ChakraCore engine win-x64` to run the Handlebars.js engine.\
+> Applications for other operating systems and platforms (e.g., Linux, macOS) are not yet available.
+
+The **modern generator** is now accessible through the following applications:
+
+1. **[LHQ Editor VS2022 Extension](https://marketplace.visualstudio.com/items?itemName=scalehqsolutions.lhqeditorvs2022)**
+   - Available from version `2025.1` onwards.
+   - Automatically generates code upon saving the `*.lhq` file in the editor.
+
+2. **Standalone Desktop Application: `LHQ Editor App`**
+   - Download the `Lhq.App.Setup.msi` installer from [releases](https://github.com/psulek/lhqeditor/releases).
+   - Operates independently of Visual Studio.
+   - Code generation can occur automatically upon saving or manually via the `Generate Code` button.
+
+3. **Command-Line Utility: `LHQ.Gen.Cmd.exe`**
+   - Installed alongside the `Lhq.App.Setup.msi`.
+   - Enables code generation directly from the command line for input `*.lhq` files, without a graphical user interface.
+
+---
 
 ### Compatibility
 
-New version of [LHQ Editor VS2022](https://marketplace.visualstudio.com/items?itemName=scalehqsolutions.lhqeditorvs2022) (`2025.1` and later) still supports `*.lhq` files with model version `1` with help of T4 templates to generate code.
+The latest [LHQ Editor VS2022](https://marketplace.visualstudio.com/items?itemName=scalehqsolutions.lhqeditorvs2022) versions (`2025.1` and later) maintain compatibility with `*.lhq` files using model version `1`. This is achieved through T4 templates for code generation.
 
-For model version `2` , **modern generator** :
+For files using model version `2`, the **modern generator** is employed for code generation across all supported platforms and applications, including:
 
-- is used to generate code
-- is used by all apps (vs2022 extension, desktop app, cmd utility)
+- VS2022 extension
+- Desktop application
+- Command-line utility
 
-#### Obsolete T4 template files (*.lhq.tt)
+#### Deprecated T4 Template Files (`*.lhq.tt`)
 
-When model version is upgraded to `2`, any associated T4 template file `*.lhq.tt` are no longer used and can be safely deleted.
+Once a `*.lhq` file is upgraded to model version `2`, any associated T4 template files (`*.lhq.tt`) become obsolete and can be safely deleted.
 
 For example:
 
-- existing model file `Strings.lhq` with model version `1`
-- upgrade file `Strings.lhq` to model version `2`
-  - manually in file (property `model.version`)
-  - or via UI `Project Setting` dialog
-- locate file `Strings.lhq.tt` next to `Strings.lhq` and delete it from disk
+1. An existing model file `Strings.lhq` uses model version `1`.
+2. Upgrade `Strings.lhq` to model version `2`:
+   - Update the `model.version` property manually in the file.
+   - Or use the UI in the `Project Settings` dialog.
+3. Locate the corresponding `Strings.lhq.tt` file and delete it.
 
-### Issues after v2 model upgrade
+---
 
-In case you experience any issues generating code from `*.lhq` files after upgrading to v2 model:
-- please report problems to [issues](https://github.com/psulek/lhqeditor/issues)
-- manually edit `*.lhq` file and change `model.version` to value `1`.
-- and revert back to older v1 model version - [v2023.1](https://github.com/psulek/lhqeditor/releases/tag/v2023.1)
+### Troubleshooting After Upgrading to Model Version 2
+
+If you encounter issues generating code from `*.lhq` files after upgrading to model version `2`:
+
+1. Report the issue on the [GitHub issues page](https://github.com/psulek/lhqeditor/issues).
+2. Manually edit the `*.lhq` file and change the `model.version` property back to `1`.
+3. Revert to the older model version by downloading [v2023.1](https://github.com/psulek/lhqeditor/releases/tag/v2023.1).
