@@ -1,29 +1,27 @@
 ### Model Version 3
 
-Only few weeks ago, model version `v2` was released which utilize `handlebars template engine` for templating together with `ChakraCore engine` for C#/NET application to execute JS code. This version has buildin JS code that prepare and execute `handlebars templates` and return result into C# app.
+A few weeks ago, model version `v2` was released, introducing the `handlebars template engine` for templating and the `ChakraCore engine` for executing JavaScript code in C#/.NET applications. This version included built-in JavaScript code to prepare and execute `handlebars templates` and return results to the C# application.
 
 > [!NOTE]
 > Read more about v2 changes in [LHQ-Model-v2-Changes](LHQ-Model-v2-Changes).
 
-Reason for update model version again (`v3`) was to be able to have one single `npm package` that will prepare/run `hbs` templates against `*.lhq` files on any host/platform (eg: browser / nodejs / CI build / windows app).
+The motivation for upgrading to model version `v3` was twofold:
 
-When npm package `lhq-generators` was completed i realize that modern JS constructs i use , cannot be handled using `ChakraCore engine`.\
-So second reason to update model to `v3` was to change JS engine from `ChakraCore engine` to `V8 engine` to be used by windows apps.
+1. To create a unified `npm package` that can process `*.lhq` files using `hbs` templates across any host/platform (browser, Node.js, CI builds, Windows applications)
+2. To replace the `ChakraCore engine` with the more modern `V8 engine` after discovering that the modern JavaScript constructs used in the package weren't compatible with ChakraCore
 
-#### Breaking changes
+#### Breaking Change
 
-Model `v3` removes automatic detection of `namespace` value from `csproj` files associated with `*.lhq` file.\
-This affects templates that generates C# code:
+Model `v3` removes the automatic namespace detection from `csproj` files associated with `*.lhq` files. This change affects the following C# code generation templates:
 
 - NetCoreResxCsharp01
 - NetFwResxCsharp01
 - WinFormsResxCsharp01
 - WpfResxCsharp01
 
-From `v3` this `Namespace` value must be provided in `Csharp` section of template settings in `*.lhq` file.
+Starting with `v3`, the `Namespace` value must be explicitly defined in the `Csharp` section of template settings within the `*.lhq` file.
+
+This change was necessary because the automatic namespace detection was only viable when running on Windows within Visual Studio IDE as an extension. The detection mechanism couldn't function reliably on other platforms (Node.js, browser).
 
 > [!IMPORTANT]
-> Reason for removing automatic of `namespace` value is that detection routine was viable only on windows OS within VS IDE as extension. In other hosts/platforms (eg: nodejs / browser) it was not possible to detect `namespace` value from `csproj` file. This is why this feature was removed.
-
-> [!WARNING]
-> Executing code generator against `*.lhq` file that does not set `Namespace` value in `Csharp` section of template settings will result in error.
+> The code generator will raise an error if executed against an `*.lhq` file that doesn't specify the `Namespace` value in its `Csharp` template settings.
