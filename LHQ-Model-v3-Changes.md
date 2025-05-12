@@ -25,3 +25,6 @@ This change was necessary because the automatic namespace detection was only via
 
 > [!IMPORTANT]
 > The code generator will raise an error if executed against an `*.lhq` file that doesn't specify the `Namespace` value in its `Csharp` template settings.
+
+> [!NOTE]
+> Using UI apps (either `LHQ Editor App` or `LHQ Editor extension for Visual Studio` will try to detect this `namespace value` after generator fails on `missing namespace value`.
