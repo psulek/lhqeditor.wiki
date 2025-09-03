@@ -1,6 +1,6 @@
 ### Model Version 3
 
-A few weeks ago, model version `v2` was released, introducing the `handlebars template engine` for templating and the `ChakraCore engine` for executing JavaScript code in C#/.NET applications. This version included built-in JavaScript code to prepare and execute `handlebars templates` and return results to the C# application.
+When model version `v2` was released, it introduced the `handlebars template engine` for templating and the `ChakraCore engine` for executing JavaScript code in C#/.NET applications. It also included built-in JavaScript code to prepare and execute `handlebars templates` and return results to the C# application.
 
 > [!NOTE]
 > Read more about v2 changes in [LHQ-Model-v2-Changes](LHQ-Model-v2-Changes).
