@@ -10,7 +10,18 @@ The motivation for upgrading to model version `v3` was twofold:
 1. To create a unified `npm package` that can process `*.lhq` files using `hbs` templates across any host/platform (browser, Node.js, CI builds, Windows applications)
 2. To replace the `ChakraCore engine` with the more modern `V8 engine` after discovering that the modern JavaScript constructs used in the package weren't compatible with ChakraCore
 
-#### Breaking Change
+#### Notable Changes
+
+__String encodings in \*.resx files__
+
+Previous versions of LHQ model (1,2) uses old C# web enconding of strings. Now this encoding is replaced with simple char encodings.
+
+Example:
+
+*Previously* -> `"abc"` was encoded as `&#39;abc&#39;`\
+*Now* -> `"abc"` is encoded as `&apos;abc&apos;`
+
+#### Breaking Changes
 
 Model `v3` removes the automatic namespace detection from `csproj` files associated with `*.lhq` files. This change affects the following C# code generation templates:
 
