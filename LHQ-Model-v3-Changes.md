@@ -37,7 +37,7 @@ This change affects the following C# code generation templates:
 
 ### UI editors
 
-Using UI editors supports detection of `Namespace` value in design time.
+UI editors supports detection of `Namespace` value in design time.
 
 UI editors:
 
