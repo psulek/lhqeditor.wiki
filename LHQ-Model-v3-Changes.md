@@ -27,7 +27,7 @@ Example:
 
 In previous model versions (`v1` and `v2`) generator tried to detect namespace value from `csproj` files associated with `*.lhq` file for C# related templates at stage of running template.
 
-From version `v3` of model, this namespace detection was removed at stage or running template.\
+From version `v3` of model, this namespace detection was removed at stage of running template.\
 This change affects the following C# code generation templates:
 
 - NetCoreResxCsharp01
