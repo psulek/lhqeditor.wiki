@@ -43,7 +43,7 @@ These options can be configured in the `Generate Code Settings` section, located
 
 ### Modern Generator
 
-The **modern generator** leverages `handlebars` templates, which are powered by the [Handlebars.js](https://handlebarsjs.com/) engine.
+The **modern generator** leverages `Handlebars` templates, which are powered by the [Handlebars.js](https://handlebarsjs.com/) engine.
 
 This approach was chosen to enable code generation on multiple platforms (Windows, Linux, macOS) in the future. Additionally, it aims to support various contexts such as browsers, Node.js, CI/CD pipelines, cloud services, and VS Code extensions. These enhancements are planned for upcoming releases.
 
